@@ -34,20 +34,19 @@ jobs:
       - name: Build
         run: npm run build -- --configuration production --base-href "/angular_test/"
 
-      # Angular 17+ commonly builds to: dist/<project-name>/browser
-      # Older versions often: dist/<project-name>
+      # Angular production build outputs to: dist/<project-name>
       - name: Detect build output and upload artifact
         run: |
-          if [ -d "dist" ]; then
-            echo "dist exists"
+          if [ -d "dist/githubio-angular-test" ]; then
+            echo "dist/githubio-angular-test exists"
           else
-            echo "dist folder not found!" && exit 1
+            echo "dist/githubio-angular-test folder not found!" && exit 1
           fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/githubio-angular-test/browser
+          path: dist/githubio-angular-test
 
   deploy:
     environment:
